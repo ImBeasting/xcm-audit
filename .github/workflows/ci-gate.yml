@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: ImBeasting/xcm-capability-checker@v1.0.0
+      - uses: ImBeasting/xcm-capability-checker@v1.0.1
         with:
           chains: Hydration Polkadot Kusama BifrostPolkadot
           run-scanner: 'true'
