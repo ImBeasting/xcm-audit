@@ -1,0 +1,19 @@
+name: XCM CI Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  # Dogfood: the audit site's own CI gates its Polkadot-side chains with the
+  # published action, and runs the static scanner over the repo.
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ImBeasting/xcm-capability-checker@v1.0.0
+        with:
+          chains: Hydration Polkadot Kusama BifrostPolkadot
+          run-scanner: 'true'
